@@ -1,0 +1,19 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# data and generated files (too big / rebuildable)
+data/
+*.pkl
+*.pickle
+runs/
+.ir_datasets/
+
+# mac
+.DS_Store
+
+# AI tool files
+CLAUDE.md
+*CLAUDE.md
+.claude/
