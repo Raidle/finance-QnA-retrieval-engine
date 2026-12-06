@@ -165,3 +165,35 @@ It needs `evaluate_run(run, qrels)` from `src/evaluate.py`, which returns a dict
 - Best by nDCG@10: **k1=0.6, b=0.45 → 0.241**, compared with 0.232 for the defaults (k1=1.2, b=0.75).
 - The top settings form a flat plateau (k1 0.6–0.9, b 0.3–0.6, all within 0.001), so the exact choice barely matters.
 - FiQA prefers a lower k1 (repeated terms count for less) and a lower b (less penalty for long answers) than the textbook defaults.
+
+## evaluation (`src/evaluate.py`, `scripts/run_eval.py`)
+
+```python
+from src.evaluate import evaluate_run
+evaluate_run(run, qrels)   # {"map": ..., "ndcg@10": ...}, averaged over every query in qrels
+```
+
+- `run` is `{query_id: [(doc_id, score), ...]}` best first (what `read_run` returns), and `qrels` is what `load_qrels` returns.
+- Relevance is binary, so every relevant doc has gain 1 in nDCG@10. A doc not in the qrels counts as non-relevant.
+- **AP** divides by the number of relevant docs for the query, so relevant docs that were never retrieved pull it down.
+- The average is over every query in qrels, not just the ones in the run. A query with no results (for example, all its words are stopwords or unknown) scores 0 instead of being skipped, which would inflate the numbers.
+
+To compare the methods, make the run files first, then:
+```
+python -m scripts.run_eval --split dev                    # reads runs/bm25_dev.txt, runs/ql_dev.txt, runs/rm3_dev.txt
+python -m scripts.run_eval --split dev --runs runs/a.txt runs/b.txt   # or any run files
+```
+
+It prints one row per run file and one column per metric. Missing run files are skipped with a message. Use `--split test` only for the final numbers, after tuning on dev.
+
+## search UI (`app.py`)
+
+```
+python -m src.index      # once, if data/index.pkl doesn't exist yet
+streamlit run app.py     # opens http://localhost:8501
+```
+
+Type a question, pick BM25, QL-Dirichlet or BM25 + RM3, and the page shows the top 10 answers with their scores. Long answers show a preview, with the full text under "full answer".
+
+- Each method uses its best settings from tuning on dev: BM25 k1=0.6, b=0.45; QL mu=250; RM3 fb_docs=10, fb_terms=20, orig_weight=0.7 on top of the tuned BM25. If the team settles on different final settings, change them at the top of `app.py`.
+- Answers are loaded once and reused. The first search with each method also loads the index, so it takes a few seconds. Later searches are fast.
