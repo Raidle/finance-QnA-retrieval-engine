@@ -274,4 +274,6 @@ Each method uses its best dev settings: BM25 k1=0.6, b=0.45; QL mu=250; RM3 fb_d
 | Olamide | `src/ql_dirichlet.py`, `src/rm3.py`, `scripts/run_ql.py`, `scripts/run_rm3.py`, `scripts/tune_ql.py`, `scripts/tune_rm3.py`, QL and RM3 docs |
 | Anjay | `src/evaluate.py`, `scripts/search.py`, CLI docs |
 | Hamza | `scripts/run_eval.py`, `app.py` |
- 
+
+## AI Disclosure
+We used Claude Code as a development assistant for debugging and developing code. All architectural decisions, core logic, and final code reviews were completed by our team. 
