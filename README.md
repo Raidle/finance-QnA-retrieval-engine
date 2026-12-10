@@ -1,7 +1,9 @@
 # Finance Q&A Retrieval Engine (CS410)
  
 A search engine over community answers to personal finance questions, using the FiQA-2018 dataset. We compare three ranking methods from class: BM25, query likelihood with Dirichlet smoothing (QL), and BM25 with RM3 query expansion. Everything is evaluated with MAP and nDCG@10.
- 
+
+**Demo video:** [Watch on Illinois MediaSpace](https://mediaspace.illinois.edu/media/t/1_z35mxwyv)
+
 ## Files
  
 - `app.py` - Streamlit UI (uses the tuned settings for all three rankers)
